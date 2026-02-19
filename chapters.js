@@ -501,7 +501,7 @@ const CHAPTERS = [
 <p>The second AI Winter taught the field a crucial lesson: overpromising destroys credibility. The researchers who survived this period were those who made modest claims, delivered measurable results, and let performance speak for itself. This culture of empiricism — benchmark-driven, statistically rigorous — would define the next era of AI.</p>
 
 </section>
-`}
+`},
 
 // ======================== CHAPTER 7 ========================
 {id:'ch7', html:`
