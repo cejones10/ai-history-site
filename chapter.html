@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI History — Chapter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="chapter">
+
+<!-- Top Navigation -->
+<nav id="top-nav">
+  <a href="index.html" class="logo">AI <span>History</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <button class="flashcard-btn" onclick="flashcardUI.open()">Flashcards</button>
+    <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">&#9776;</button>
+  </div>
+</nav>
+
+<!-- Sidebar Chapter Navigation (generated dynamically) -->
+<aside id="chapter-nav"></aside>
+
+<!-- Main Content -->
+<main id="content">
+  <div id="chapter-content"></div>
+
+  <!-- Chapter Pagination -->
+  <div id="chapter-pagination"></div>
+</main>
+
+<!-- Flashcard Overlay -->
+<div id="flashcard-overlay"></div>
+
+<script src="chapters.js"></script>
+<script src="flashcards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

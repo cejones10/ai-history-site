@@ -6,57 +6,127 @@
   <title>The History of Artificial Intelligence — A Comprehensive Survey</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
 
 <!-- Top Navigation -->
 <nav id="top-nav">
-  <a href="#hero" class="logo">AI <span>History</span></a>
+  <a href="index.html" class="logo">AI <span>History</span></a>
   <div class="nav-links">
-    <a href="#ch1">Foundations</a>
-    <a href="#ch2">Dawn of AI</a>
-    <a href="#ch3">Symbolic Era</a>
-    <a href="#ch4">First Winter</a>
-    <a href="#ch5">Expert Systems</a>
-    <a href="#ch6">Second Winter</a>
-    <a href="#ch7">Statistical ML</a>
-    <a href="#ch8">Deep Learning</a>
-    <a href="#ch9">Transformers</a>
-    <a href="#ch10">Modern AI</a>
     <button class="flashcard-btn" onclick="flashcardUI.open()">Flashcards</button>
   </div>
 </nav>
 
-<!-- Sidebar Chapter Navigation -->
-<aside id="chapter-nav">
-  <div class="nav-era">Prelude</div>
-  <a href="#ch1">1. Intellectual Foundations</a>
-  <div class="nav-era">Birth of AI (1950s-60s)</div>
-  <a href="#ch2">2. The Dawn of AI</a>
-  <a href="#ch3">3. Symbolic AI &amp; Early Programs</a>
-  <div class="nav-era">Setbacks (1970s-80s)</div>
-  <a href="#ch4">4. The First AI Winter</a>
-  <a href="#ch5">5. Expert Systems &amp; Revival</a>
-  <a href="#ch6">6. The Second AI Winter</a>
-  <div class="nav-era">Quiet Revolution (1990s-2000s)</div>
-  <a href="#ch7">7. Statistical ML &amp; Semiconductors</a>
-  <div class="nav-era">Deep Learning (2006-2017)</div>
-  <a href="#ch8">8. The Deep Learning Revolution</a>
-  <a href="#ch9">9. Transformers &amp; NLP</a>
-  <div class="nav-era">Modern Era (2018-2025)</div>
-  <a href="#ch10">10. The Age of Large Models</a>
-</aside>
-
 <!-- Main Content -->
-<main id="content">
+<main id="home-content">
 
   <!-- Hero -->
-  <section class="hero" id="hero">
+  <section class="home-hero">
     <h1>The History of <em>Artificial Intelligence</em></h1>
-    <p class="subtitle">A comprehensive survey from the mathematical foundations of the 1940s to the age of large language models — lecture notes for the intellectually curious.</p>
-    <p class="meta">Covering computation, cognition, and silicon — the ideas, the people, and the machines.</p>
+    <p class="subtitle">A comprehensive survey from the mathematical foundations of the 1940s to the age of large language models &mdash; lecture notes for the intellectually curious.</p>
+    <p class="meta">Covering computation, cognition, and silicon &mdash; the ideas, the people, and the machines.</p>
   </section>
 
-  <div id="chapters"></div>
+  <!-- AI Chapters Section -->
+  <section class="home-section">
+    <h2 class="home-section-title">The AI Story</h2>
+    <p class="home-section-desc">Ten chapters tracing artificial intelligence from its philosophical roots to the frontier of large language models.</p>
+    <div class="chapter-grid">
+
+      <a href="chapter.html#ch1" class="chapter-card">
+        <div class="card-era">Prelude &middot; 1840s&ndash;1940s</div>
+        <h3>1. Intellectual Foundations</h3>
+        <p>Babbage &amp; Lovelace, formal logic, Turing machines, Shannon&rsquo;s information theory, McCulloch-Pitts neurons, and the von Neumann architecture.</p>
+      </a>
+
+      <a href="chapter.html#ch2" class="chapter-card">
+        <div class="card-era">Birth of AI &middot; 1950&ndash;1956</div>
+        <h3>2. The Dawn of AI</h3>
+        <p>The Turing Test, Arthur Samuel&rsquo;s machine learning, the Dartmouth Workshop, the Perceptron, and the extraordinary optimism of AI&rsquo;s founders.</p>
+      </a>
+
+      <a href="chapter.html#ch3" class="chapter-card">
+        <div class="card-era">Symbolic Era &middot; 1956&ndash;1974</div>
+        <h3>3. Symbolic AI &amp; Early Programs</h3>
+        <p>LISP, the General Problem Solver, ELIZA, Shakey the Robot, SHRDLU, and Minsky &amp; Papert&rsquo;s critique of perceptrons.</p>
+      </a>
+
+      <a href="chapter.html#ch4" class="chapter-card">
+        <div class="card-era">Disillusionment &middot; 1974&ndash;1980</div>
+        <h3>4. The First AI Winter</h3>
+        <p>The Lighthill Report, DARPA retrenchment, combinatorial explosion, the limits of micro-worlds, and neural networks in exile.</p>
+      </a>
+
+      <a href="chapter.html#ch5" class="chapter-card">
+        <div class="card-era">Renaissance &middot; 1980&ndash;1988</div>
+        <h3>5. Expert Systems &amp; the AI Boom</h3>
+        <p>MYCIN, R1/XCON, Japan&rsquo;s Fifth Generation, the AI industry boom, and the backpropagation breakthrough of 1986.</p>
+      </a>
+
+      <a href="chapter.html#ch6" class="chapter-card">
+        <div class="card-era">Collapse &middot; 1988&ndash;1993</div>
+        <h3>6. The Second AI Winter</h3>
+        <p>The LISP machine crash, expert system brittleness, the Fifth Generation failure, and the seeds of the statistical revolution.</p>
+      </a>
+
+      <a href="chapter.html#ch7" class="chapter-card">
+        <div class="card-era">Quiet Revolution &middot; 1993&ndash;2010</div>
+        <h3>7. Statistical ML &amp; the Silicon Foundation</h3>
+        <p>SVMs, ensemble methods, LeNet-5, LSTMs, Moore&rsquo;s Law in full stride, the emergence of GPUs, and Hinton&rsquo;s 2006 deep belief network breakthrough.</p>
+      </a>
+
+      <a href="chapter.html#ch8" class="chapter-card">
+        <div class="card-era">Revolution &middot; 2012&ndash;2017</div>
+        <h3>8. The Deep Learning Revolution</h3>
+        <p>AlexNet, the CNN architecture race, Word2Vec, attention mechanisms, GANs, ResNet surpassing human vision, and AlphaGo.</p>
+      </a>
+
+      <a href="chapter.html#ch9" class="chapter-card">
+        <div class="card-era">New Architecture &middot; 2017&ndash;2020</div>
+        <h3>9. Transformers &amp; NLP</h3>
+        <p>&ldquo;Attention Is All You Need,&rdquo; BERT, the GPT series, scaling laws, and the discovery that bigger models yield emergent capabilities.</p>
+      </a>
+
+      <a href="chapter.html#ch10" class="chapter-card">
+        <div class="card-era">Modern Era &middot; 2020&ndash;2025</div>
+        <h3>10. The Age of Large Models</h3>
+        <p>RLHF, ChatGPT, GPT-4, the open-source revolution, diffusion models, AlphaFold, AI agents, and the semiconductor arms race.</p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Semiconductor Chapters Section -->
+  <section class="home-section">
+    <h2 class="home-section-title">The Semiconductor Story</h2>
+    <p class="home-section-desc">Two in-depth chapters on the silicon revolution that made AI physically possible &mdash; from the transistor to modern AI accelerators.</p>
+    <div class="chapter-grid">
+
+      <a href="chapter.html#ch11" class="chapter-card semi-card">
+        <div class="card-era">Semiconductors &middot; 1947&ndash;1985</div>
+        <h3>11. The Semiconductor Revolution</h3>
+        <p>The physics of silicon, the invention of the transistor, the Traitorous Eight, the integrated circuit, Intel &amp; the microprocessor, Moore&rsquo;s Law, and how chips are made.</p>
+      </a>
+
+      <a href="chapter.html#ch12" class="chapter-card semi-card">
+        <div class="card-era">Semiconductors &middot; 1985&ndash;2025</div>
+        <h3>12. Silicon Meets Intelligence</h3>
+        <p>VLSI &amp; EDA, TSMC &amp; the foundry model, memory technology, GPUs, FinFETs, EUV lithography, NVIDIA&rsquo;s AI empire, TPUs, chiplets, and the geopolitics of chips.</p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Flashcard CTA -->
+  <section class="home-section home-cta">
+    <h2 class="home-section-title">Study with Flashcards</h2>
+    <p class="home-section-desc">65 flashcards covering AI history and semiconductor technology, powered by the SM-2 spaced repetition algorithm. Track your progress across sessions.</p>
+    <button class="cta-button" onclick="flashcardUI.open()">Open Flashcards</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="home-footer">
+    <p>An open educational resource covering computation, cognition, and silicon.</p>
+  </footer>
 
 </main>
 

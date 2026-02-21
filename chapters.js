@@ -1100,6 +1100,888 @@ const CHAPTERS = [
 </blockquote>
 
 </section>
+`},
+
+// ======================== CHAPTER 11 ========================
+{id:'ch11', html:`
+<section class="chapter" id="ch11">
+<div class="chapter-header">
+  <div class="chapter-era">The Semiconductor Story &middot; 1947&ndash;1985</div>
+  <h2>Chapter 11: The Semiconductor Revolution &mdash; From Transistor to Microprocessor</h2>
+</div>
+
+<p>The history of artificial intelligence cannot be understood without the history of the silicon chips that make it physically possible. Every neural network, every language model, every breakthrough described in the preceding chapters runs on hardware whose own evolution is one of the most extraordinary stories in the history of technology. This chapter traces that story from the physics of semiconductors to the microprocessor revolution that put a computer on every desk &mdash; and eventually, in every pocket.</p>
+
+<h3>11.1 The Physics of Semiconductors: Why Silicon Rules</h3>
+
+<p>A <strong>semiconductor</strong> is a material whose electrical conductivity lies between that of a conductor (like copper) and an insulator (like glass). The magic lies in the <em>band gap</em> &mdash; the energy difference between the valence band (where electrons are bound to atoms) and the conduction band (where electrons move freely and carry current). Silicon&rsquo;s band gap of 1.12 electron volts (eV) at room temperature is a Goldilocks value: large enough that pure silicon is a decent insulator at room temperature, but small enough that a modest voltage or thermal energy can push electrons across the gap.</p>
+
+<div class="concept-card">
+<div class="card-label">Key Concept</div>
+<h4>Band Theory of Solids</h4>
+<p>In crystalline solids, quantum mechanics dictates that electron energies form <strong>bands</strong> separated by forbidden gaps. In conductors (metals), the conduction and valence bands overlap &mdash; electrons flow freely. In insulators, the gap is too wide (&gt;5 eV) for electrons to cross. Semiconductors sit in between: their moderate gap (~1 eV) means conductivity can be precisely controlled by adding impurities (<strong>doping</strong>), applying voltage, or changing temperature. This controllability is what makes semiconductors the basis of all modern electronics.</p>
+</div>
+
+<p>Silicon (element 14) has four valence electrons, forming a diamond cubic crystal structure where each atom shares electrons with four neighbors in covalent bonds. In its pure (<strong>intrinsic</strong>) form, silicon is a poor conductor. The trick is <strong>doping</strong> &mdash; intentionally introducing impurity atoms:</p>
+
+<ul>
+<li><strong>N-type doping</strong>: Add atoms with 5 valence electrons (e.g., phosphorus, arsenic). The extra electron is loosely bound and easily enters the conduction band, creating a surplus of negative charge carriers.</li>
+<li><strong>P-type doping</strong>: Add atoms with 3 valence electrons (e.g., boron). The missing electron creates a &ldquo;hole&rdquo; &mdash; a positive charge carrier that moves through the lattice as neighboring electrons fill it.</li>
+</ul>
+
+<div class="figure">
+<svg viewBox="0 0 520 260" width="520" height="260">
+  <rect x="0" y="0" width="520" height="260" fill="#faf6eb" rx="8"/>
+  <text x="260" y="24" text-anchor="middle" font-family="Playfair Display" font-size="13" font-weight="700" fill="#3a2a0a">Semiconductor Doping: N-Type and P-Type Silicon</text>
+
+  <!-- N-type side -->
+  <text x="140" y="50" text-anchor="middle" font-family="EB Garamond" font-size="12" font-weight="600" fill="#5c4510">N-Type (Phosphorus doped)</text>
+  <rect x="30" y="60" width="220" height="155" fill="none" stroke="#d4a843" stroke-width="1" rx="6"/>
+  <!-- Si lattice (simplified) -->
+  <g font-family="EB Garamond" font-size="11" fill="#3a2a0a">
+    <circle cx="80" cy="95" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="80" y="99" text-anchor="middle">Si</text>
+    <circle cx="140" cy="95" r="16" fill="#c7e6fc" stroke="#2980b9" stroke-width="2"/>
+    <text x="140" y="99" text-anchor="middle" fill="#2980b9" font-weight="700">P</text>
+    <circle cx="200" cy="95" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="200" y="99" text-anchor="middle">Si</text>
+    <circle cx="80" cy="155" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="80" y="159" text-anchor="middle">Si</text>
+    <circle cx="140" cy="155" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="140" y="159" text-anchor="middle">Si</text>
+    <circle cx="200" cy="155" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="200" y="159" text-anchor="middle">Si</text>
+  </g>
+  <!-- Bonds -->
+  <g stroke="#b8860b" stroke-width="1" opacity="0.4">
+    <line x1="96" y1="95" x2="124" y2="95"/>
+    <line x1="156" y1="95" x2="184" y2="95"/>
+    <line x1="80" y1="111" x2="80" y2="139"/>
+    <line x1="140" y1="111" x2="140" y2="139"/>
+    <line x1="200" y1="111" x2="200" y2="139"/>
+    <line x1="96" y1="155" x2="124" y2="155"/>
+    <line x1="156" y1="155" x2="184" y2="155"/>
+  </g>
+  <!-- Free electron -->
+  <circle cx="165" cy="78" r="5" fill="#2980b9"/>
+  <text x="165" y="70" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#2980b9">e&minus; (free)</text>
+  <text x="140" y="200" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#7a6655">5th electron is free to move</text>
+
+  <!-- P-type side -->
+  <text x="390" y="50" text-anchor="middle" font-family="EB Garamond" font-size="12" font-weight="600" fill="#5c4510">P-Type (Boron doped)</text>
+  <rect x="270" y="60" width="220" height="155" fill="none" stroke="#d4a843" stroke-width="1" rx="6"/>
+  <g font-family="EB Garamond" font-size="11" fill="#3a2a0a">
+    <circle cx="320" cy="95" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="320" y="99" text-anchor="middle">Si</text>
+    <circle cx="380" cy="95" r="16" fill="#fcd7c7" stroke="#c0392b" stroke-width="2"/>
+    <text x="380" y="99" text-anchor="middle" fill="#c0392b" font-weight="700">B</text>
+    <circle cx="440" cy="95" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="440" y="99" text-anchor="middle">Si</text>
+    <circle cx="320" cy="155" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="320" y="159" text-anchor="middle">Si</text>
+    <circle cx="380" cy="155" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="380" y="159" text-anchor="middle">Si</text>
+    <circle cx="440" cy="155" r="16" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="440" y="159" text-anchor="middle">Si</text>
+  </g>
+  <g stroke="#b8860b" stroke-width="1" opacity="0.4">
+    <line x1="336" y1="95" x2="364" y2="95"/>
+    <line x1="396" y1="95" x2="424" y2="95"/>
+    <line x1="320" y1="111" x2="320" y2="139"/>
+    <line x1="380" y1="111" x2="380" y2="139"/>
+    <line x1="440" y1="111" x2="440" y2="139"/>
+    <line x1="336" y1="155" x2="364" y2="155"/>
+    <line x1="396" y1="155" x2="424" y2="155"/>
+  </g>
+  <!-- Hole -->
+  <circle cx="405" cy="78" r="6" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="405" y="68" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#c0392b">hole (+)</text>
+  <text x="380" y="200" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#7a6655">Missing electron = mobile hole</text>
+
+  <text x="260" y="248" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#7a6655" font-style="italic">Doping concentrations are typically 1 impurity atom per 10 million silicon atoms</text>
+</svg>
+<div class="figure-caption">N-type silicon has extra electrons (negative carriers) from group-V dopants; P-type has holes (positive carriers) from group-III dopants. The junction between them is the basis of all semiconductor devices.</div>
+</div>
+
+<p>Why silicon and not some other semiconductor? Several factors conspired in silicon&rsquo;s favor: it is the second most abundant element in Earth&rsquo;s crust (after oxygen), making it cheap. Its native oxide, silicon dioxide (SiO<sub>2</sub>), is an excellent insulator that can be grown thermally as a thin, stable, defect-free layer &mdash; this property proved essential for creating reliable transistors and was a decisive advantage over germanium (whose oxide is water-soluble and unstable). Silicon&rsquo;s band gap is also nearly ideal for room-temperature operation. These physical and chemical properties made silicon the material on which the entire digital age would be built.</p>
+
+<h3>11.2 The P-N Junction: Where the Magic Happens</h3>
+
+<p>When P-type and N-type silicon are brought together, something remarkable occurs at the interface. Electrons from the N-side diffuse into the P-side and recombine with holes, while holes from the P-side diffuse into the N-side. This creates a thin <strong>depletion region</strong> &mdash; a zone stripped of free carriers, with a built-in electric field pointing from N to P. This built-in field acts as a one-way valve for current.</p>
+
+<div class="figure">
+<svg viewBox="0 0 500 220" width="500" height="220">
+  <rect x="0" y="0" width="500" height="220" fill="#faf6eb" rx="8"/>
+  <text x="250" y="24" text-anchor="middle" font-family="Playfair Display" font-size="13" font-weight="700" fill="#3a2a0a">The P-N Junction &mdash; Foundation of All Semiconductor Devices</text>
+
+  <!-- P-type region -->
+  <rect x="40" y="55" width="180" height="100" fill="#fcd7c7" stroke="#c0392b" stroke-width="1.5" rx="4"/>
+  <text x="130" y="78" text-anchor="middle" font-family="Playfair Display" font-size="12" font-weight="700" fill="#c0392b">P-Type</text>
+  <!-- Holes -->
+  <g>
+    <circle cx="70" cy="100" r="6" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="70" y="104" text-anchor="middle" font-size="8" fill="#c0392b">+</text>
+    <circle cx="100" cy="115" r="6" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="100" y="119" text-anchor="middle" font-size="8" fill="#c0392b">+</text>
+    <circle cx="80" cy="135" r="6" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="80" y="139" text-anchor="middle" font-size="8" fill="#c0392b">+</text>
+    <circle cx="115" cy="95" r="6" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="115" y="99" text-anchor="middle" font-size="8" fill="#c0392b">+</text>
+  </g>
+
+  <!-- Depletion region -->
+  <rect x="220" y="55" width="60" height="100" fill="#f5f0e0" stroke="#8b6914" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="250" y="48" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#8b6914">Depletion</text>
+  <text x="250" y="110" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#8b6914">E &rarr;</text>
+  <!-- Fixed charges -->
+  <text x="232" y="80" text-anchor="middle" font-size="10" fill="#c0392b">&minus;</text>
+  <text x="232" y="100" text-anchor="middle" font-size="10" fill="#c0392b">&minus;</text>
+  <text x="232" y="120" text-anchor="middle" font-size="10" fill="#c0392b">&minus;</text>
+  <text x="232" y="140" text-anchor="middle" font-size="10" fill="#c0392b">&minus;</text>
+  <text x="268" y="80" text-anchor="middle" font-size="10" fill="#2980b9">+</text>
+  <text x="268" y="100" text-anchor="middle" font-size="10" fill="#2980b9">+</text>
+  <text x="268" y="120" text-anchor="middle" font-size="10" fill="#2980b9">+</text>
+  <text x="268" y="140" text-anchor="middle" font-size="10" fill="#2980b9">+</text>
+
+  <!-- N-type region -->
+  <rect x="280" y="55" width="180" height="100" fill="#c7e6fc" stroke="#2980b9" stroke-width="1.5" rx="4"/>
+  <text x="370" y="78" text-anchor="middle" font-family="Playfair Display" font-size="12" font-weight="700" fill="#2980b9">N-Type</text>
+  <!-- Electrons -->
+  <g>
+    <circle cx="330" cy="100" r="4" fill="#2980b9"/>
+    <circle cx="360" cy="118" r="4" fill="#2980b9"/>
+    <circle cx="400" cy="95" r="4" fill="#2980b9"/>
+    <circle cx="380" cy="138" r="4" fill="#2980b9"/>
+    <circle cx="420" cy="120" r="4" fill="#2980b9"/>
+  </g>
+
+  <!-- Labels -->
+  <text x="130" y="173" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#7a6655">Anode (+)</text>
+  <text x="370" y="173" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#7a6655">Cathode (&minus;)</text>
+  <text x="250" y="195" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#5c4510">Forward bias: current flows (P &rarr; N)</text>
+  <text x="250" y="210" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#5c4510">Reverse bias: current blocked (diode behavior)</text>
+</svg>
+<div class="figure-caption">The P-N junction: at the interface, a depletion region forms with a built-in electric field. This asymmetry makes current flow easy in one direction and difficult in the other &mdash; the basis of the diode.</div>
+</div>
+
+<p>Apply a <strong>forward bias</strong> (positive voltage to P-side): the external voltage opposes the built-in field, shrinks the depletion region, and current flows freely. Apply a <strong>reverse bias</strong>: the external voltage reinforces the built-in field, widens the depletion region, and current is blocked. This asymmetric behavior &mdash; the diode &mdash; is the simplest semiconductor device, and the P-N junction is the building block of transistors, solar cells, LEDs, and every integrated circuit ever made.</p>
+
+<h3>11.3 The Invention of the Transistor (1947)</h3>
+
+<p>The transistor &mdash; arguably the most important invention of the 20th century &mdash; was born at <strong>Bell Telephone Laboratories</strong> in Murray Hill, New Jersey. Bell Labs, the research arm of AT&amp;T, was motivated by a practical problem: the vacuum tube amplifiers in the telephone network were unreliable, power-hungry, and generated excessive heat. Bell Labs management commissioned a solid-state physics group to find a semiconductor replacement.</p>
+
+<p>The team was led by <span class="key-figure">William Shockley</span>, a brilliant but abrasive physicist who had proposed a field-effect transistor concept in 1945. When his design didn&rsquo;t work (surface states trapped charges and blocked the field effect), he assigned two colleagues to investigate: <span class="key-figure">John Bardeen</span>, a quiet, deep-thinking theorist, and <span class="key-figure">Walter Brattain</span>, a gifted experimentalist.</p>
+
+<p>On <strong>December 16, 1947</strong>, Bardeen and Brattain succeeded. They pressed two closely-spaced gold point contacts onto a slab of germanium and observed that a small current applied to one contact (the &ldquo;base&rdquo;) could control a much larger current flowing through the other (the &ldquo;collector&rdquo;). The <strong>point-contact transistor</strong> achieved a power gain of about 18 &mdash; the first solid-state amplifier. The word &ldquo;transistor&rdquo; was coined by John Pierce, combining &ldquo;transconductance&rdquo; and &ldquo;resistor.&rdquo;</p>
+
+<blockquote>
+"We have called it the Transistor, T-R-A-N-S-I-S-T-O-R, because it is a resistor or semiconductor device which can amplify electrical signals as they are transferred through it."
+<cite>&mdash; Bell Labs press release, June 30, 1948</cite>
+</blockquote>
+
+<p>Shockley, furious at being excluded from the invention, locked himself in a hotel room over New Year&rsquo;s 1948 and developed the theory of the <strong>bipolar junction transistor</strong> (BJT) &mdash; a three-layer sandwich of N-P-N (or P-N-P) semiconductor. The BJT was more reliable and manufacturable than the point-contact design and became the commercial transistor. All three men shared the <strong>Nobel Prize in Physics in 1956</strong>.</p>
+
+<div class="figure">
+<svg viewBox="0 0 520 240" width="520" height="240">
+  <rect x="0" y="0" width="520" height="240" fill="#faf6eb" rx="8"/>
+  <text x="260" y="24" text-anchor="middle" font-family="Playfair Display" font-size="13" font-weight="700" fill="#3a2a0a">Bipolar Junction Transistor (NPN) &mdash; Shockley, 1948</text>
+
+  <!-- NPN structure -->
+  <rect x="100" y="60" width="100" height="120" fill="#c7e6fc" stroke="#2980b9" stroke-width="2" rx="4"/>
+  <text x="150" y="125" text-anchor="middle" font-family="Playfair Display" font-size="16" font-weight="700" fill="#2980b9">N</text>
+  <text x="150" y="145" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#2980b9">Emitter</text>
+
+  <rect x="200" y="60" width="60" height="120" fill="#fcd7c7" stroke="#c0392b" stroke-width="2" rx="0"/>
+  <text x="230" y="125" text-anchor="middle" font-family="Playfair Display" font-size="16" font-weight="700" fill="#c0392b">P</text>
+  <text x="230" y="145" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#c0392b">Base</text>
+
+  <rect x="260" y="60" width="100" height="120" fill="#c7e6fc" stroke="#2980b9" stroke-width="2" rx="4"/>
+  <text x="310" y="125" text-anchor="middle" font-family="Playfair Display" font-size="16" font-weight="700" fill="#2980b9">N</text>
+  <text x="310" y="145" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#2980b9">Collector</text>
+
+  <!-- Arrows showing current flow -->
+  <defs><marker id="bluearr" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5Z" fill="#2980b9"/></marker></defs>
+  <line x1="80" y1="95" x2="102" y2="95" stroke="#2980b9" stroke-width="2" marker-end="url(#bluearr)"/>
+  <text x="70" y="92" text-anchor="end" font-family="EB Garamond" font-size="10" fill="#2980b9">I<tspan font-size="7" dy="2">E</tspan></text>
+
+  <line x1="230" y1="55" x2="230" y2="62" stroke="#c0392b" stroke-width="2" marker-end="url(#redarr)"/>
+  <text x="230" y="48" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#c0392b">I<tspan font-size="7" dy="2">B</tspan><tspan dy="-2"> (small)</tspan></text>
+
+  <line x1="358" y1="95" x2="380" y2="95" stroke="#2980b9" stroke-width="2" marker-end="url(#bluearr)"/>
+  <text x="395" y="92" font-family="EB Garamond" font-size="10" fill="#2980b9">I<tspan font-size="7" dy="2">C</tspan><tspan dy="-2"> (large)</tspan></text>
+
+  <!-- Key equation -->
+  <text x="260" y="205" text-anchor="middle" font-family="EB Garamond" font-size="13" fill="#3a2a0a">I<tspan font-size="9" dy="2">C</tspan><tspan dy="-2"> = &beta; &times; I</tspan><tspan font-size="9" dy="2">B</tspan><tspan dy="-2">   (typical &beta; = 50&ndash;300)</tspan></text>
+  <text x="260" y="225" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#7a6655" font-style="italic">A small base current controls a much larger collector current &mdash; amplification</text>
+</svg>
+<div class="figure-caption">The NPN bipolar junction transistor: a small base current I<sub>B</sub> controls a much larger collector current I<sub>C</sub>, providing amplification with a gain factor &beta;. This three-terminal device replaced the vacuum tube.</div>
+</div>
+
+<div class="tech-spec">
+<h4>Transistor vs. Vacuum Tube</h4>
+<table>
+<tr><td>Property</td><td>Vacuum Tube</td><td>Transistor</td></tr>
+<tr><td>Size</td><td>~5&ndash;15 cm tall</td><td>~1 mm (1947); nanometers today</td></tr>
+<tr><td>Power</td><td>1&ndash;10 watts each</td><td>Microwatts to milliwatts</td></tr>
+<tr><td>Lifetime</td><td>~1,000&ndash;10,000 hours</td><td>Effectively unlimited</td></tr>
+<tr><td>Warm-up time</td><td>30&ndash;60 seconds</td><td>Instant</td></tr>
+<tr><td>Reliability</td><td>Frequent failures (ENIAC: ~1 tube/day)</td><td>Extremely reliable</td></tr>
+<tr><td>Cost (1950s)</td><td>$1&ndash;$10 each</td><td>$5&ndash;$50 initially, falling rapidly</td></tr>
+</table>
+</div>
+
+<h3>11.4 Shockley, the Traitorous Eight, and the Birth of Silicon Valley</h3>
+
+<p>In 1956, <span class="key-figure">William Shockley</span> left Bell Labs and moved to Mountain View, California &mdash; near his ailing mother and Stanford University &mdash; to found <strong>Shockley Semiconductor Laboratory</strong>. He recruited the best young semiconductor scientists in the country, including <span class="key-figure">Robert Noyce</span>, <span class="key-figure">Gordon Moore</span>, <span class="key-figure">Jean Hoerni</span>, <span class="key-figure">Julius Blank</span>, <span class="key-figure">Victor Grinich</span>, <span class="key-figure">Eugene Kleiner</span>, <span class="key-figure">Jay Last</span>, and <span class="key-figure">Sheldon Roberts</span>.</p>
+
+<p>But Shockley was a terrible manager &mdash; paranoid, autocratic, and obsessed with pursuing four-layer diodes instead of the silicon transistors his team wanted to build. Within a year, the eight young scientists had had enough. In September 1957, they collectively resigned to form <strong>Fairchild Semiconductor</strong>, bankrolled by <span class="key-figure">Sherman Fairchild</span>&rsquo;s Fairchild Camera and Instrument Corporation (with venture arranging by <span class="key-figure">Arthur Rock</span>, one of the first venture capitalists). Shockley bitterly called them the &ldquo;traitorous eight.&rdquo;</p>
+
+<p>This act of corporate rebellion changed the world. Fairchild Semiconductor became the training ground for an entire industry. Over the next two decades, employees left Fairchild to start dozens of semiconductor companies &mdash; creating a family tree that would include <strong>Intel</strong>, <strong>AMD</strong>, <strong>National Semiconductor</strong>, and many more. The region around Mountain View and Palo Alto became known as <strong>Silicon Valley</strong>, a name coined by journalist Don Hoefler in 1971.</p>
+
+<div class="figure">
+<svg viewBox="0 0 540 280" width="540" height="280">
+  <rect x="0" y="0" width="540" height="280" fill="#faf6eb" rx="8"/>
+  <text x="270" y="24" text-anchor="middle" font-family="Playfair Display" font-size="13" font-weight="700" fill="#3a2a0a">The Fairchild Family Tree &mdash; Birth of Silicon Valley</text>
+  <!-- Shockley -->
+  <rect x="200" y="40" width="140" height="30" rx="5" fill="#d4a843" stroke="#8b6914" stroke-width="1.5"/>
+  <text x="270" y="60" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="white">Shockley Semi (1956)</text>
+  <!-- Arrow down -->
+  <line x1="270" y1="70" x2="270" y2="88" stroke="#5c4510" stroke-width="1.5"/>
+  <!-- Fairchild -->
+  <rect x="180" y="88" width="180" height="35" rx="5" fill="#8b2500" stroke="#5c4510" stroke-width="1.5"/>
+  <text x="270" y="105" text-anchor="middle" font-family="EB Garamond" font-size="11" font-weight="700" fill="white">Fairchild Semiconductor</text>
+  <text x="270" y="118" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#fcefc7">1957 &mdash; The &ldquo;Traitorous Eight&rdquo;</text>
+  <!-- Branches -->
+  <line x1="270" y1="123" x2="270" y2="140" stroke="#5c4510" stroke-width="1.5"/>
+  <line x1="80" y1="140" x2="460" y2="140" stroke="#5c4510" stroke-width="1"/>
+  <!-- Spinoffs -->
+  <g font-family="EB Garamond" font-size="9">
+    <line x1="80" y1="140" x2="80" y2="155" stroke="#5c4510" stroke-width="1"/>
+    <rect x="30" y="155" width="100" height="38" rx="4" fill="#fcefc7" stroke="#b8860b" stroke-width="1"/>
+    <text x="80" y="170" text-anchor="middle" font-weight="700" fill="#3a2a0a" font-size="10">Intel (1968)</text>
+    <text x="80" y="183" text-anchor="middle" fill="#7a6655">Noyce &amp; Moore</text>
+
+    <line x1="200" y1="140" x2="200" y2="155" stroke="#5c4510" stroke-width="1"/>
+    <rect x="148" y="155" width="104" height="38" rx="4" fill="#fcefc7" stroke="#b8860b" stroke-width="1"/>
+    <text x="200" y="170" text-anchor="middle" font-weight="700" fill="#3a2a0a" font-size="10">AMD (1969)</text>
+    <text x="200" y="183" text-anchor="middle" fill="#7a6655">Jerry Sanders</text>
+
+    <line x1="340" y1="140" x2="340" y2="155" stroke="#5c4510" stroke-width="1"/>
+    <rect x="275" y="155" width="130" height="38" rx="4" fill="#fcefc7" stroke="#b8860b" stroke-width="1"/>
+    <text x="340" y="170" text-anchor="middle" font-weight="700" fill="#3a2a0a" font-size="10">National Semi (1967)</text>
+    <text x="340" y="183" text-anchor="middle" fill="#7a6655">Sporck, others</text>
+
+    <line x1="460" y1="140" x2="460" y2="155" stroke="#5c4510" stroke-width="1"/>
+    <rect x="400" y="155" width="120" height="38" rx="4" fill="#fcefc7" stroke="#b8860b" stroke-width="1"/>
+    <text x="460" y="170" text-anchor="middle" font-weight="700" fill="#3a2a0a" font-size="10">Kleiner Perkins</text>
+    <text x="460" y="183" text-anchor="middle" fill="#7a6655">E. Kleiner &rarr; VC</text>
+  </g>
+  <!-- Intel spinoffs -->
+  <line x1="80" y1="193" x2="80" y2="208" stroke="#5c4510" stroke-width="1"/>
+  <line x1="30" y1="208" x2="130" y2="208" stroke="#5c4510" stroke-width="0.5"/>
+  <g font-family="EB Garamond" font-size="8">
+    <rect x="10" y="212" width="70" height="28" rx="3" fill="#f5d16a" stroke="#b8860b" stroke-width="0.5"/>
+    <text x="45" y="225" text-anchor="middle" fill="#3a2a0a" font-size="8" font-weight="600">Zilog (1974)</text>
+    <text x="45" y="235" text-anchor="middle" fill="#7a6655">Faggin &rarr; Z80</text>
+
+    <rect x="90" y="212" width="70" height="28" rx="3" fill="#f5d16a" stroke="#b8860b" stroke-width="0.5"/>
+    <text x="125" y="225" text-anchor="middle" fill="#3a2a0a" font-size="8" font-weight="600">Altera (1983)</text>
+    <text x="125" y="235" text-anchor="middle" fill="#7a6655">FPGAs</text>
+  </g>
+  <!-- Footer -->
+  <text x="270" y="268" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#7a6655" font-style="italic">By the 1980s, over 60 companies traced their lineage to Fairchild &mdash; &ldquo;Fairchildren&rdquo;</text>
+</svg>
+<div class="figure-caption">The Fairchild semiconductor family tree: one company&rsquo;s alumni created the entire Silicon Valley ecosystem, including Intel, AMD, and the venture capital industry itself.</div>
+</div>
+
+<h3>11.5 The Planar Process and Mass Production (1959)</h3>
+
+<p><span class="key-figure">Jean Hoerni</span>, one of the Traitorous Eight, made what may be the most underappreciated invention in semiconductor history: the <strong>planar process</strong> (1959). Instead of building transistors as three-dimensional mesa structures (which were fragile and hard to interconnect), Hoerni realized that all features could be created on a <em>flat</em> silicon surface by selectively doping regions through a protective silicon dioxide (SiO<sub>2</sub>) layer. Open windows in the oxide, diffuse dopants through the windows, then grow oxide again to protect the surface.</p>
+
+<p>The planar process was revolutionary for several reasons: it produced transistors that were inherently sealed by the oxide layer (improving reliability by orders of magnitude), it allowed all interconnections to be made on the flat top surface using deposited metal lines, and &mdash; most critically &mdash; it enabled the fabrication of multiple transistors on the same piece of silicon, connected by metal traces. Without the planar process, the integrated circuit would not have been possible.</p>
+
+<h3>11.6 The Integrated Circuit (1958&ndash;1959)</h3>
+
+<p>The integrated circuit &mdash; putting multiple transistors, resistors, and capacitors on a single chip of semiconductor material &mdash; was invented independently by two people within months of each other.</p>
+
+<p><span class="key-figure">Jack Kilby</span>, a new hire at <strong>Texas Instruments</strong>, spent the summer of 1958 (when the rest of the lab was on mandatory vacation) working on the idea. On <strong>September 12, 1958</strong>, he demonstrated the first integrated circuit: a simple oscillator circuit with a transistor, capacitor, and resistors, all fabricated on a single slab of germanium, connected by hand-soldered gold wires. It was crude &mdash; Kilby himself called it &ldquo;not very impressive to look at&rdquo; &mdash; but it proved the concept.</p>
+
+<p><span class="key-figure">Robert Noyce</span> at <strong>Fairchild Semiconductor</strong>, working independently and building on Hoerni&rsquo;s planar process, conceived a more practical version in January 1959. Noyce&rsquo;s IC used silicon (not germanium), the planar process for fabrication, and aluminum metal lines deposited on the oxide for interconnections &mdash; no hand-wiring required. This was the version that could be mass-produced.</p>
+
+<div class="concept-card">
+<div class="card-label">Key Innovation</div>
+<h4>The Integrated Circuit</h4>
+<p>Before the IC, electronic circuits were built by soldering individual components (transistors, resistors, capacitors) onto circuit boards with hand-wired connections. This &ldquo;tyranny of numbers&rdquo; meant that as systems grew more complex, reliability plummeted (more connections = more failure points) and costs soared. The IC solved this by fabricating ALL components and their interconnections on a single piece of semiconductor, using the same photographic batch process. A circuit of 100 components costs barely more to manufacture than one of 10 &mdash; a radical economics of scale that enabled exponential complexity growth.</p>
+</div>
+
+<p>A bitter patent dispute between Texas Instruments and Fairchild lasted a decade before being settled by cross-licensing. Kilby received the <strong>Nobel Prize in Physics in 2000</strong> (Noyce had died in 1990 and could not share the prize). Both men are rightly considered co-inventors of the integrated circuit.</p>
+
+<h3>11.7 The MOSFET: The Most Important Invention You&rsquo;ve Never Heard Of</h3>
+
+<p>While bipolar junction transistors (BJTs) powered the first ICs, the device that would ultimately enable modern computing was the <strong>MOSFET</strong> (Metal-Oxide-Semiconductor Field-Effect Transistor), invented by <span class="key-figure">Mohamed Atalla</span> and <span class="key-figure">Dawon Kahng</span> at Bell Labs in 1959.</p>
+
+<p>The MOSFET operates on a different principle than the BJT. Instead of using a current to control another current, the MOSFET uses a <em>voltage</em> on a gate electrode, separated from the silicon by a thin insulating oxide layer, to create (or destroy) a conducting channel between source and drain terminals. No current flows through the gate &mdash; the control is electrostatic, not through current injection.</p>
+
+<div class="figure">
+<svg viewBox="0 0 500 250" width="500" height="250">
+  <rect x="0" y="0" width="500" height="250" fill="#faf6eb" rx="8"/>
+  <text x="250" y="22" text-anchor="middle" font-family="Playfair Display" font-size="12" font-weight="700" fill="#3a2a0a">NMOS Field-Effect Transistor (MOSFET) Cross-Section</text>
+
+  <!-- Substrate -->
+  <rect x="50" y="140" width="400" height="70" fill="#fcd7c7" stroke="#c0392b" stroke-width="1.5" rx="0"/>
+  <text x="250" y="185" text-anchor="middle" font-family="EB Garamond" font-size="12" fill="#c0392b">P-Type Substrate (Body)</text>
+
+  <!-- Source -->
+  <rect x="80" y="110" width="80" height="35" fill="#c7e6fc" stroke="#2980b9" stroke-width="1.5" rx="2"/>
+  <text x="120" y="132" text-anchor="middle" font-family="EB Garamond" font-size="11" font-weight="600" fill="#2980b9">N+ Source</text>
+
+  <!-- Drain -->
+  <rect x="340" y="110" width="80" height="35" fill="#c7e6fc" stroke="#2980b9" stroke-width="1.5" rx="2"/>
+  <text x="380" y="132" text-anchor="middle" font-family="EB Garamond" font-size="11" font-weight="600" fill="#2980b9">N+ Drain</text>
+
+  <!-- Gate oxide -->
+  <rect x="160" y="105" width="180" height="12" fill="#f5d16a" stroke="#8b6914" stroke-width="1.5"/>
+  <text x="250" y="100" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#8b6914">SiO&#8322; (Gate Oxide)</text>
+
+  <!-- Gate metal -->
+  <rect x="170" y="75" width="160" height="30" fill="#b8860b" stroke="#5c4510" stroke-width="1.5" rx="3"/>
+  <text x="250" y="95" text-anchor="middle" font-family="EB Garamond" font-size="12" font-weight="700" fill="white">Gate</text>
+
+  <!-- Channel region (dashed) -->
+  <line x1="160" y1="130" x2="340" y2="130" stroke="#27ae60" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="250" y="148" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#27ae60">Channel (forms when V&#7523; &gt; V&#7601;&#7496;)</text>
+
+  <!-- Contact wires -->
+  <line x1="120" y1="110" x2="120" y2="55" stroke="#5c4510" stroke-width="1.5"/>
+  <text x="120" y="50" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#5c4510">S</text>
+  <line x1="250" y1="75" x2="250" y2="55" stroke="#5c4510" stroke-width="1.5"/>
+  <text x="250" y="50" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#5c4510">G</text>
+  <line x1="380" y1="110" x2="380" y2="55" stroke="#5c4510" stroke-width="1.5"/>
+  <text x="380" y="50" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#5c4510">D</text>
+
+  <!-- Annotation -->
+  <text x="250" y="235" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#7a6655" font-style="italic">Gate voltage controls channel conductivity &mdash; no gate current needed (electrostatic control)</text>
+</svg>
+<div class="figure-caption">NMOS transistor: applying a positive voltage to the gate attracts electrons to the surface, forming a conducting channel between source and drain. The insulating oxide means zero gate current &mdash; enabling millions, then billions, of transistors per chip.</div>
+</div>
+
+<p>This electrostatic control has a profound consequence: <strong>MOSFETs consume virtually no power when not switching</strong>. A BJT&rsquo;s base must continuously draw current to stay on; a MOSFET&rsquo;s gate just needs to hold a voltage (through a capacitor-like structure that draws no DC current). This meant MOSFETs could be packed far more densely than BJTs without overheating &mdash; the key enabler of large-scale integration. Today, the MOSFET is the most manufactured device in human history, with an estimated 13 sextillion (1.3 &times; 10<sup>22</sup>) produced as of 2024.</p>
+
+<h4>CMOS: The Winning Combination</h4>
+
+<p><strong>CMOS</strong> (Complementary Metal-Oxide-Semiconductor), invented by <span class="key-figure">Frank Wanlass</span> at Fairchild in 1963, pairs an NMOS transistor with a PMOS transistor in each logic gate. In any stable state, one transistor is on and the other is off, creating a path from output to either power or ground but never both simultaneously. The result: <strong>CMOS circuits consume power only when switching</strong> (dynamic power), with near-zero static power dissipation. This made CMOS the universal choice for digital logic and the basis of virtually every processor, memory chip, and ASIC manufactured today.</p>
+
+<h3>11.8 Intel and the Microprocessor Revolution</h3>
+
+<p>In 1968, <span class="key-figure">Robert Noyce</span> and <span class="key-figure">Gordon Moore</span> left Fairchild to found <strong>Intel Corporation</strong> (from &ldquo;Integrated Electronics&rdquo;), with <span class="key-figure">Andy Grove</span> as their first employee and eventual CEO. Intel&rsquo;s initial business was semiconductor memory &mdash; the company produced the first commercial SRAM (the 3101) and the first commercial DRAM (the 1103, 1970, which became the best-selling semiconductor in the world by 1972).</p>
+
+<p>But Intel&rsquo;s most consequential product emerged from a contract job. In 1969, Japanese calculator company Busicom asked Intel to design a set of custom chips for a new calculator. <span class="key-figure">Ted Hoff</span>, an Intel engineer, proposed a radical alternative: instead of custom logic for each function, build a <em>general-purpose processor</em> that could be programmed to perform any calculation. <span class="key-figure">Federico Faggin</span> (who had invented silicon-gate technology at Fairchild) led the chip design, with <span class="key-figure">Stan Mazor</span> contributing the instruction set architecture.</p>
+
+<p>The result was the <strong>Intel 4004</strong>, released on <strong>November 15, 1971</strong> &mdash; the world&rsquo;s first commercial single-chip microprocessor. It had 2,300 transistors fabricated on a 10 &mu;m process, ran at 740 kHz, and could execute 92,000 instructions per second. It was a 4-bit processor with a 4-kilobit address space. By modern standards, it was absurdly primitive. By the standards of 1971, it was miraculous &mdash; a complete CPU on a chip the size of a fingernail.</p>
+
+<div class="tech-spec">
+<h4>Intel&rsquo;s Microprocessor Progression: 1971&ndash;1985</h4>
+<table>
+<tr><td>Intel 4004 (1971)</td><td>4-bit, 2,300 transistors, 10 &mu;m, 740 kHz</td></tr>
+<tr><td>Intel 8008 (1972)</td><td>8-bit, 3,500 transistors, 10 &mu;m, 500 kHz&ndash;800 kHz</td></tr>
+<tr><td>Intel 8080 (1974)</td><td>8-bit, 4,500 transistors, 6 &mu;m, 2 MHz</td></tr>
+<tr><td>Intel 8086 (1978)</td><td>16-bit, 29,000 transistors, 3 &mu;m, 5&ndash;10 MHz</td></tr>
+<tr><td>Intel 80286 (1982)</td><td>16-bit, 134,000 transistors, 1.5 &mu;m, 6&ndash;12.5 MHz</td></tr>
+<tr><td>Intel 80386 (1985)</td><td>32-bit, 275,000 transistors, 1.5 &mu;m, 16&ndash;33 MHz</td></tr>
+<tr><td>Zilog Z80 (1976)</td><td>8-bit, Faggin design, powered CP/M &amp; early PCs</td></tr>
+<tr><td>MOS 6502 (1975)</td><td>8-bit, $25 vs Intel&rsquo;s $150, powered Apple II</td></tr>
+<tr><td>Motorola 68000 (1979)</td><td>32/16-bit, powered Macintosh, Amiga, Atari ST</td></tr>
+</table>
+</div>
+
+<p>The <strong>Intel 8080</strong> (1974), designed by Faggin and <span class="key-figure">Masatoshi Shima</span>, became the brain of the <strong>Altair 8800</strong> (1975) &mdash; the first commercially successful personal computer kit, for which <span class="key-figure">Bill Gates</span> and <span class="key-figure">Paul Allen</span> wrote their first BASIC interpreter. The <strong>Intel 8086</strong> (1978) and its cost-reduced variant, the 8088, were selected by IBM for the <strong>IBM Personal Computer</strong> (1981). This decision created the x86 architecture that still dominates desktop and server computing today &mdash; a lineage stretching unbroken from the 8086 to modern Intel and AMD processors.</p>
+
+<h3>11.9 Moore&rsquo;s Law: The Engine of Exponential Progress</h3>
+
+<p>In 1965, <span class="key-figure">Gordon Moore</span>, then at Fairchild, published a paper in <em>Electronics</em> magazine observing that the number of components on an integrated circuit had been doubling roughly every year since the IC&rsquo;s invention. He predicted this trend would continue for at least a decade. In 1975, he revised the doubling period to every two years. <span class="key-figure">Caltech professor Carver Mead</span> dubbed this observation <strong>&ldquo;Moore&rsquo;s Law.&rdquo;</strong></p>
+
+<div class="figure">
+<svg viewBox="0 0 540 300" width="540" height="300">
+  <rect x="0" y="0" width="540" height="300" fill="#faf6eb" rx="8"/>
+  <text x="270" y="22" text-anchor="middle" font-family="Playfair Display" font-size="12" font-weight="700" fill="#3a2a0a">Moore&rsquo;s Law: Transistor Count Over Time (Log Scale)</text>
+  <!-- Axes -->
+  <line x1="70" y1="260" x2="510" y2="260" stroke="#5c4510" stroke-width="1.5"/>
+  <line x1="70" y1="260" x2="70" y2="40" stroke="#5c4510" stroke-width="1.5"/>
+  <!-- Y-axis labels (log scale) -->
+  <text x="62" y="255" text-anchor="end" font-family="EB Garamond" font-size="8" fill="#7a6655">10&sup3;</text>
+  <text x="62" y="215" text-anchor="end" font-family="EB Garamond" font-size="8" fill="#7a6655">10&sup5;</text>
+  <text x="62" y="175" text-anchor="end" font-family="EB Garamond" font-size="8" fill="#7a6655">10&#8311;</text>
+  <text x="62" y="135" text-anchor="end" font-family="EB Garamond" font-size="8" fill="#7a6655">10&#8313;</text>
+  <text x="62" y="95" text-anchor="end" font-family="EB Garamond" font-size="8" fill="#7a6655">10&sup1;&sup1;</text>
+  <text x="62" y="55" text-anchor="end" font-family="EB Garamond" font-size="8" fill="#7a6655">10&sup1;&sup3;</text>
+  <!-- Grid -->
+  <g stroke="#d4a843" stroke-width="0.3" stroke-dasharray="3,3">
+    <line x1="70" y1="215" x2="510" y2="215"/>
+    <line x1="70" y1="175" x2="510" y2="175"/>
+    <line x1="70" y1="135" x2="510" y2="135"/>
+    <line x1="70" y1="95" x2="510" y2="95"/>
+    <line x1="70" y1="55" x2="510" y2="55"/>
+  </g>
+  <!-- X-axis labels -->
+  <text x="90" y="278" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#7a6655">1971</text>
+  <text x="160" y="278" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#7a6655">1980</text>
+  <text x="240" y="278" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#7a6655">1990</text>
+  <text x="320" y="278" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#7a6655">2000</text>
+  <text x="400" y="278" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#7a6655">2010</text>
+  <text x="480" y="278" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#7a6655">2022</text>
+  <!-- Data points -->
+  <g fill="#8b2500">
+    <circle cx="90" cy="250" r="4"/>  <!-- 4004: 2,300 -->
+    <circle cx="115" cy="242" r="4"/>  <!-- 8080: 4,500 -->
+    <circle cx="140" cy="230" r="4"/>  <!-- 8086: 29K -->
+    <circle cx="175" cy="218" r="4"/>  <!-- 386: 275K -->
+    <circle cx="210" cy="206" r="4"/>  <!-- 486: 1.2M -->
+    <circle cx="240" cy="198" r="4"/>  <!-- Pentium: 3.1M -->
+    <circle cx="280" cy="183" r="4"/>  <!-- P4: 42M -->
+    <circle cx="320" cy="168" r="4"/>  <!-- Core 2: 291M -->
+    <circle cx="360" cy="148" r="4"/>  <!-- Core i7: 731M -->
+    <circle cx="400" cy="125" r="4"/>  <!-- Apple M1: 16B -->
+    <circle cx="440" cy="108" r="4"/>  <!-- H100: 80B -->
+    <circle cx="480" cy="92" r="4"/>  <!-- B200: 208B -->
+  </g>
+  <!-- Trend line -->
+  <line x1="90" y1="250" x2="480" y2="92" stroke="#8b2500" stroke-width="2" stroke-dasharray="6,3" opacity="0.5"/>
+  <!-- Labels for key chips -->
+  <g font-family="EB Garamond" font-size="7.5" fill="#3a2a0a">
+    <text x="90" y="246" text-anchor="start" dx="6">4004</text>
+    <text x="175" y="214" text-anchor="start" dx="6">386</text>
+    <text x="240" y="194" text-anchor="start" dx="6">Pentium</text>
+    <text x="320" y="164" text-anchor="start" dx="6">Core 2</text>
+    <text x="400" y="121" text-anchor="start" dx="6">M1 (16B)</text>
+    <text x="440" y="104" text-anchor="start" dx="6">H100 (80B)</text>
+    <text x="480" y="88" text-anchor="end" dx="-6">B200 (208B)</text>
+  </g>
+  <text x="290" y="295" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#7a6655" font-style="italic">~50 years of exponential growth &mdash; from 2,300 transistors to 208 billion</text>
+</svg>
+<div class="figure-caption">Moore&rsquo;s Law in action: transistor counts on a logarithmic scale form a remarkably straight line over five decades, representing a roughly 100-million-fold increase.</div>
+</div>
+
+<p>Moore&rsquo;s Law is not a law of physics &mdash; it is an economic and engineering observation that became a self-fulfilling prophecy. The semiconductor industry organized itself around the expectation of regular doubling: chip designers planned architectures for processes that didn&rsquo;t exist yet, equipment manufacturers developed tools to shrink features on schedule, and the entire technology stack from operating systems to applications assumed exponentially growing hardware. This coordination, codified in the <strong>International Technology Roadmap for Semiconductors</strong> (ITRS), made Moore&rsquo;s Law a target as much as an observation.</p>
+
+<blockquote>
+"Moore's Law is really about economics. It's about the cost per transistor going down exponentially — making ever more complex systems affordable."
+<cite>&mdash; Gordon Moore, reflecting on his observation, 2005</cite>
+</blockquote>
+
+<h3>11.10 How a Chip Is Made: From Sand to Wafer</h3>
+
+<p>Modern chip fabrication is the most precise large-scale manufacturing process ever devised. The journey from raw sand to a finished processor involves hundreds of steps over 2&ndash;3 months in facilities costing $10&ndash;20 billion to build. Here is the essence:</p>
+
+<div class="figure">
+<svg viewBox="0 0 540 340" width="540" height="340">
+  <rect x="0" y="0" width="540" height="340" fill="#faf6eb" rx="8"/>
+  <text x="270" y="24" text-anchor="middle" font-family="Playfair Display" font-size="12" font-weight="700" fill="#3a2a0a">Semiconductor Fabrication: Key Steps</text>
+
+  <!-- Step 1: Silicon ingot -->
+  <rect x="20" y="45" width="150" height="55" rx="6" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="95" y="64" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="#3a2a0a">1. Crystal Growth</text>
+  <text x="95" y="78" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">Czochralski process: pull</text>
+  <text x="95" y="90" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">single-crystal Si ingot</text>
+  <line x1="170" y1="72" x2="190" y2="72" stroke="#8b6914" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2: Wafer -->
+  <rect x="195" y="45" width="150" height="55" rx="6" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="270" y="64" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="#3a2a0a">2. Wafer Slicing</text>
+  <text x="270" y="78" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">Slice into 300mm wafers</text>
+  <text x="270" y="90" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">Polish to atomic flatness</text>
+  <line x1="345" y1="72" x2="365" y2="72" stroke="#8b6914" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 3: Oxidation -->
+  <rect x="370" y="45" width="150" height="55" rx="6" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="445" y="64" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="#3a2a0a">3. Oxidation</text>
+  <text x="445" y="78" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">Grow thin SiO&#8322; layer</text>
+  <text x="445" y="90" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">(insulating barrier)</text>
+
+  <!-- Step 4: Photolithography -->
+  <line x1="445" y1="100" x2="445" y2="118" stroke="#8b6914" stroke-width="1.5"/>
+  <rect x="370" y="120" width="150" height="55" rx="6" fill="#f5d16a" stroke="#8b6914" stroke-width="2"/>
+  <text x="445" y="139" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="#3a2a0a">4. Photolithography</text>
+  <text x="445" y="153" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">Coat photoresist, expose</text>
+  <text x="445" y="165" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">through mask with UV/EUV</text>
+  <line x1="370" y1="147" x2="350" y2="147" stroke="#8b6914" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 5: Etching -->
+  <rect x="195" y="120" width="150" height="55" rx="6" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="270" y="139" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="#3a2a0a">5. Etching</text>
+  <text x="270" y="153" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">Remove exposed/unexposed</text>
+  <text x="270" y="165" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">material (plasma or wet)</text>
+  <line x1="195" y1="147" x2="175" y2="147" stroke="#8b6914" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 6: Ion Implantation -->
+  <rect x="20" y="120" width="150" height="55" rx="6" fill="#fcefc7" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="95" y="139" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="#3a2a0a">6. Ion Implantation</text>
+  <text x="95" y="153" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">Fire dopant ions into Si</text>
+  <text x="95" y="165" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#5c4510">to create N/P regions</text>
+
+  <!-- Repeat arrow -->
+  <path d="M95,175 L95,195 L475,195 L475,175" stroke="#8b2500" stroke-width="1.5" fill="none" stroke-dasharray="4,3"/>
+  <text x="270" y="210" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#8b2500" font-weight="600">Repeat steps 4&ndash;6 for each layer (50&ndash;100+ layers in modern chips)</text>
+
+  <!-- Step 7: Metallization -->
+  <rect x="20" y="225" width="150" height="55" rx="6" fill="#d4a843" stroke="#8b6914" stroke-width="1.5"/>
+  <text x="95" y="244" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="white">7. Metallization</text>
+  <text x="95" y="258" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#fcefc7">Deposit copper wiring</text>
+  <text x="95" y="270" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#fcefc7">layers (10&ndash;15 levels)</text>
+  <line x1="170" y1="252" x2="190" y2="252" stroke="#8b6914" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 8: Test -->
+  <rect x="195" y="225" width="150" height="55" rx="6" fill="#d4a843" stroke="#8b6914" stroke-width="1.5"/>
+  <text x="270" y="244" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="white">8. Wafer Test</text>
+  <text x="270" y="258" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#fcefc7">Probe each die, sort</text>
+  <text x="270" y="270" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#fcefc7">by speed/quality bins</text>
+  <line x1="345" y1="252" x2="365" y2="252" stroke="#8b6914" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 9: Packaging -->
+  <rect x="370" y="225" width="150" height="55" rx="6" fill="#8b2500" stroke="#5c4510" stroke-width="1.5"/>
+  <text x="445" y="244" text-anchor="middle" font-family="EB Garamond" font-size="10" font-weight="700" fill="white">9. Packaging</text>
+  <text x="445" y="258" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#fcefc7">Dice, bond wires, seal</text>
+  <text x="445" y="270" text-anchor="middle" font-family="EB Garamond" font-size="8.5" fill="#fcefc7">in ceramic/plastic</text>
+
+  <text x="270" y="330" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#7a6655" font-style="italic">Total process: 2&ndash;3 months, ~700 steps, cleanroom cleaner than an operating theater</text>
+</svg>
+<div class="figure-caption">Chip fabrication overview: each step adds or removes material in precise patterns. Modern fabs repeat the photolithography-etch-deposition cycle 50&ndash;100+ times to build up dozens of layers.</div>
+</div>
+
+<p><strong>Photolithography</strong> is the heart of the process. A pattern (the circuit design for one layer) is projected onto the wafer through a <strong>photomask</strong> (like a stencil) using ultraviolet light. Where light hits the photoresist coating, it changes the resist&rsquo;s chemistry, allowing selective etching. The minimum feature size is limited by the wavelength of light &mdash; a physical constraint that has driven a multi-decade, multi-billion-dollar effort to use ever-shorter wavelengths (from visible light to deep ultraviolet at 248nm, then 193nm, and eventually 13.5nm extreme ultraviolet).</p>
+
+<p>The precision required is staggering. A modern 3nm process creates features that are roughly 15 silicon atoms wide. The photomask must be aligned to within 1&ndash;2 nanometers across a 300mm wafer &mdash; equivalent to aiming a laser from New York and hitting a specific grain of sand in Los Angeles. The cleanrooms where fabrication occurs filter particles down to 0.1 microns; a single dust particle landing on a wafer can ruin dozens of chips.</p>
+
+<h3>11.11 The Personal Computer and the Semiconductor Ecosystem</h3>
+
+<p>The <strong>IBM Personal Computer</strong> (August 1981), with its Intel 8088 processor and <span class="key-figure">Microsoft</span>&rsquo;s MS-DOS operating system, established the PC as a standard platform. IBM&rsquo;s decision to use off-the-shelf components (rather than proprietary designs) created an open architecture that spawned the &ldquo;IBM compatible&rdquo; industry. This drove explosive demand for Intel processors and created the <strong>Wintel</strong> (Windows + Intel) duopoly that dominated personal computing for decades.</p>
+
+<p>The semiconductor industry that emerged by the mid-1980s was a complex ecosystem: <strong>Intel</strong> dominated microprocessors, <strong>Motorola</strong> competed with the 68000 family (powering Apple Macintosh and workstations), <strong>Texas Instruments</strong> led in digital signal processors (DSPs), Japanese firms (<strong>NEC</strong>, <strong>Toshiba</strong>, <strong>Hitachi</strong>) dominated DRAM memory, and dozens of smaller companies specialized in analog chips, ASICs, and programmable logic. The industry was already global and intensely competitive, with fabrication plants (&ldquo;fabs&rdquo;) costing hundreds of millions of dollars &mdash; costs that would soon drive a fundamental restructuring of the industry.</p>
+
+</section>
+`},
+
+// ======================== CHAPTER 12 ========================
+{id:'ch12', html:`
+<section class="chapter" id="ch12">
+<div class="chapter-header">
+  <div class="chapter-era">The Semiconductor Story &middot; 1985&ndash;2025</div>
+  <h2>Chapter 12: Silicon Meets Intelligence &mdash; The Chips That Power AI</h2>
+</div>
+
+<p>The second half of the semiconductor story is one of relentless scaling, radical industry restructuring, and the emergence of specialized chips that made the AI revolution physically possible. From the VLSI design revolution of the 1980s to the AI accelerators of the 2020s, this chapter traces how silicon evolved to meet intelligence&rsquo;s insatiable appetite for computation.</p>
+
+<h3>12.1 The Rise of VLSI and Design Automation (1980s)</h3>
+
+<p>By the early 1980s, chip complexity had reached the point where hand-designing every transistor was no longer feasible. The Intel 80386 (1985) had 275,000 transistors &mdash; no human could manually route all those connections. The solution was <strong>VLSI</strong> (Very Large-Scale Integration) design methodology, catalyzed by a landmark textbook: <span class="key-figure">Carver Mead</span> and <span class="key-figure">Lynn Conway</span>&rsquo;s <em>Introduction to VLSI Systems</em> (1980).</p>
+
+<p>Mead and Conway democratized chip design by separating the <strong>design</strong> process from the <strong>fabrication</strong> process. They introduced design rules (simplified abstractions of manufacturing constraints), standard cell libraries (pre-designed building blocks), and structured design methodologies. For the first time, computer scientists and engineers &mdash; not just semiconductor physicists &mdash; could design chips. This separation would eventually lead to the <strong>fabless</strong> semiconductor model.</p>
+
+<p><strong>Electronic Design Automation</strong> (EDA) tools automated the tedious and error-prone parts of chip design: logic synthesis (converting descriptions in hardware description languages like Verilog and VHDL to gate-level circuits), place-and-route (positioning gates on the chip and connecting them with wires), timing analysis, and simulation. Companies like <strong>Cadence</strong>, <strong>Synopsys</strong>, and <strong>Mentor Graphics</strong> became the essential toolmakers of the semiconductor industry &mdash; invisible to consumers but indispensable to every chip ever designed.</p>
+
+<h3>12.2 The Foundry Model: Morris Chang and TSMC</h3>
+
+<p>The most consequential business model innovation in semiconductor history came from <span class="key-figure">Morris Chang</span>, a veteran of Texas Instruments who, at age 55, was recruited by the Taiwanese government to build a semiconductor industry. In 1987, he founded the <strong>Taiwan Semiconductor Manufacturing Company</strong> (TSMC) with a radical idea: a &ldquo;pure-play foundry&rdquo; that would <em>only</em> manufacture chips, never designing its own products.</p>
+
+<div class="concept-card">
+<div class="card-label">Industry Revolution</div>
+<h4>The Fabless-Foundry Model</h4>
+<p>Before TSMC, most semiconductor companies were <strong>integrated device manufacturers</strong> (IDMs) that designed AND fabricated their own chips (Intel, Texas Instruments, Samsung). This required billions in capital for fabrication plants. The <strong>foundry model</strong> split the industry: <strong>fabless</strong> companies (like Qualcomm, NVIDIA, AMD, Apple) design chips but own no factories; <strong>foundries</strong> (TSMC, Samsung Foundry, GlobalFoundries) manufacture them. This lowered the barrier to entry for chip design, unleashing an explosion of innovation. A startup could design a world-class chip with a few dozen engineers and have TSMC fabricate it.</p>
+</div>
+
+<p>The foundry model was initially met with skepticism &mdash; who would trust their proprietary designs to an outside manufacturer? But TSMC&rsquo;s strict policy of never competing with its customers (unlike Samsung, which both fabricates and designs chips) built trust. By the 2000s, the fabless-foundry model had become the dominant structure of the semiconductor industry. By the 2020s, TSMC manufactured approximately <strong>90% of the world&rsquo;s most advanced chips</strong> (those at process nodes below 7nm), including processors for Apple, NVIDIA, AMD, Qualcomm, and virtually every AI accelerator.</p>
+
+<p><span class="key-figure">Morris Chang</span>&rsquo;s insight &mdash; that the economics of semiconductor manufacturing would eventually make dedicated foundries more efficient than integrated manufacturers &mdash; proved to be one of the most prescient business decisions in technology history. TSMC&rsquo;s market capitalization exceeded $700 billion by 2024, making it one of the world&rsquo;s most valuable companies.</p>
+
+<h3>12.3 Memory Technology: DRAM, Flash, and the HBM Revolution</h3>
+
+<p>Memory chips are as essential as processors for AI workloads. The history of semiconductor memory is a story of specialization and exponential scaling.</p>
+
+<p><strong>DRAM</strong> (Dynamic Random-Access Memory) was invented by <span class="key-figure">Robert Dennard</span> at IBM in 1968. Each DRAM cell stores one bit using just a single transistor and a capacitor &mdash; remarkably compact compared to the six transistors needed for an SRAM cell. The trade-off: the capacitor charge leaks away, so DRAM must be <strong>refreshed</strong> thousands of times per second. Despite this, DRAM&rsquo;s density advantage made it the standard for main memory. The DRAM industry was dominated by Japanese firms in the 1980s, then shifted to South Korean companies &mdash; <strong>Samsung</strong> and <strong>SK Hynix</strong> &mdash; which together control over 70% of the global DRAM market today.</p>
+
+<p><strong>Flash memory</strong>, invented by <span class="key-figure">Fujio Masuoka</span> at Toshiba in 1984, stores data in floating-gate transistors that retain charge even without power &mdash; non-volatile storage. NAND Flash (named for its logical gate structure) became the basis of USB drives, SSDs, and smartphone storage. Its ability to be electrically erased and reprogrammed made it the dominant non-volatile storage technology.</p>
+
+<p>For AI, the critical memory innovation has been <strong>High Bandwidth Memory</strong> (HBM). Neural network training is often <em>memory-bandwidth limited</em> &mdash; the processor can compute faster than data can be fed to it. HBM addresses this by stacking multiple DRAM dies vertically, connected by thousands of <strong>through-silicon vias</strong> (TSVs) &mdash; tiny vertical channels etched through the silicon. This 3D architecture provides a much wider data bus (1024 bits vs. 32&ndash;64 bits for conventional DRAM) and dramatically higher bandwidth.</p>
+
+<div class="tech-spec">
+<h4>HBM Evolution: Feeding AI&rsquo;s Appetite for Data</h4>
+<table>
+<tr><td>HBM1 (2013)</td><td>4 stacks, 128 GB/s per stack, ~512 GB/s total</td></tr>
+<tr><td>HBM2 (2016)</td><td>8 stacks, ~900 GB/s, used in NVIDIA P100/V100</td></tr>
+<tr><td>HBM2e (2020)</td><td>~1.6 TB/s, used in NVIDIA A100</td></tr>
+<tr><td>HBM3 (2022)</td><td>~3.2 TB/s, used in NVIDIA H100</td></tr>
+<tr><td>HBM3e (2024)</td><td>~4.8 TB/s, used in NVIDIA B200</td></tr>
+</table>
+</div>
+
+<p>By 2024, demand for HBM from AI chip makers (principally NVIDIA) had created severe shortages. SK Hynix, the leading HBM manufacturer, saw its stock price triple as it struggled to meet orders. Memory bandwidth had become as strategically important as processing power for AI.</p>
+
+<h3>12.4 The GPU: From Pixels to Petaflops</h3>
+
+<p>The <strong>Graphics Processing Unit</strong> was born to solve a specific problem: rendering 3D graphics in real time for video games. A GPU&rsquo;s architecture reflects this origin &mdash; it has <em>thousands</em> of simple processing cores optimized for doing the same calculation on many data points simultaneously (<strong>SIMD</strong> &mdash; Single Instruction, Multiple Data). Transforming millions of vertices and computing millions of pixel colors per frame is an embarrassingly parallel problem.</p>
+
+<p><strong>NVIDIA</strong>, founded in 1993 by <span class="key-figure">Jensen Huang</span>, <span class="key-figure">Chris Malachowsky</span>, and <span class="key-figure">Curtis Priem</span>, released the <strong>GeForce 256</strong> in 1999 &mdash; marketed as the world&rsquo;s first &ldquo;GPU.&rdquo; By the mid-2000s, researchers noticed that GPUs&rsquo; massively parallel architecture could accelerate non-graphics computations &mdash; particularly matrix multiplications, which are the core operation of neural networks.</p>
+
+<div class="figure">
+<svg viewBox="0 0 520 240" width="520" height="240">
+  <rect x="0" y="0" width="520" height="240" fill="#faf6eb" rx="8"/>
+  <text x="260" y="22" text-anchor="middle" font-family="Playfair Display" font-size="12" font-weight="700" fill="#3a2a0a">CPU vs. GPU Architecture: Why GPUs Win at AI</text>
+
+  <!-- CPU side -->
+  <text x="130" y="48" text-anchor="middle" font-family="EB Garamond" font-size="12" font-weight="700" fill="#5c4510">CPU: Few Powerful Cores</text>
+  <rect x="20" y="56" width="220" height="140" fill="none" stroke="#2980b9" stroke-width="1.5" rx="6"/>
+  <!-- Big cores -->
+  <g>
+    <rect x="35" y="70" width="55" height="55" rx="4" fill="#c7e6fc" stroke="#2980b9" stroke-width="1.5"/>
+    <text x="62" y="100" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#2980b9" font-weight="600">Core 1</text>
+    <rect x="100" y="70" width="55" height="55" rx="4" fill="#c7e6fc" stroke="#2980b9" stroke-width="1.5"/>
+    <text x="127" y="100" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#2980b9" font-weight="600">Core 2</text>
+    <rect x="165" y="70" width="55" height="55" rx="4" fill="#c7e6fc" stroke="#2980b9" stroke-width="1.5"/>
+    <text x="192" y="100" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#2980b9" font-weight="600">Core 3</text>
+  </g>
+  <!-- Cache -->
+  <rect x="35" y="135" width="185" height="25" rx="3" fill="#e8f4fd" stroke="#2980b9" stroke-width="1"/>
+  <text x="127" y="152" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#2980b9">Large Cache &amp; Control Logic</text>
+  <text x="130" y="183" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#7a6655">4&ndash;32 complex cores</text>
+  <text x="130" y="195" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#7a6655">Great at serial tasks</text>
+
+  <!-- GPU side -->
+  <text x="390" y="48" text-anchor="middle" font-family="EB Garamond" font-size="12" font-weight="700" fill="#5c4510">GPU: Many Simple Cores</text>
+  <rect x="280" y="56" width="220" height="140" fill="none" stroke="#27ae60" stroke-width="1.5" rx="6"/>
+  <!-- Tiny cores grid -->
+  <g fill="#c7fce6" stroke="#27ae60" stroke-width="0.8">
+    <rect x="295" y="68" width="14" height="14" rx="1"/>
+    <rect x="312" y="68" width="14" height="14" rx="1"/>
+    <rect x="329" y="68" width="14" height="14" rx="1"/>
+    <rect x="346" y="68" width="14" height="14" rx="1"/>
+    <rect x="363" y="68" width="14" height="14" rx="1"/>
+    <rect x="380" y="68" width="14" height="14" rx="1"/>
+    <rect x="397" y="68" width="14" height="14" rx="1"/>
+    <rect x="414" y="68" width="14" height="14" rx="1"/>
+    <rect x="431" y="68" width="14" height="14" rx="1"/>
+    <rect x="448" y="68" width="14" height="14" rx="1"/>
+    <rect x="465" y="68" width="14" height="14" rx="1"/>
+    <rect x="482" y="68" width="14" height="14" rx="1"/>
+
+    <rect x="295" y="85" width="14" height="14" rx="1"/>
+    <rect x="312" y="85" width="14" height="14" rx="1"/>
+    <rect x="329" y="85" width="14" height="14" rx="1"/>
+    <rect x="346" y="85" width="14" height="14" rx="1"/>
+    <rect x="363" y="85" width="14" height="14" rx="1"/>
+    <rect x="380" y="85" width="14" height="14" rx="1"/>
+    <rect x="397" y="85" width="14" height="14" rx="1"/>
+    <rect x="414" y="85" width="14" height="14" rx="1"/>
+    <rect x="431" y="85" width="14" height="14" rx="1"/>
+    <rect x="448" y="85" width="14" height="14" rx="1"/>
+    <rect x="465" y="85" width="14" height="14" rx="1"/>
+    <rect x="482" y="85" width="14" height="14" rx="1"/>
+
+    <rect x="295" y="102" width="14" height="14" rx="1"/>
+    <rect x="312" y="102" width="14" height="14" rx="1"/>
+    <rect x="329" y="102" width="14" height="14" rx="1"/>
+    <rect x="346" y="102" width="14" height="14" rx="1"/>
+    <rect x="363" y="102" width="14" height="14" rx="1"/>
+    <rect x="380" y="102" width="14" height="14" rx="1"/>
+    <rect x="397" y="102" width="14" height="14" rx="1"/>
+    <rect x="414" y="102" width="14" height="14" rx="1"/>
+    <rect x="431" y="102" width="14" height="14" rx="1"/>
+    <rect x="448" y="102" width="14" height="14" rx="1"/>
+    <rect x="465" y="102" width="14" height="14" rx="1"/>
+    <rect x="482" y="102" width="14" height="14" rx="1"/>
+
+    <rect x="295" y="119" width="14" height="14" rx="1"/>
+    <rect x="312" y="119" width="14" height="14" rx="1"/>
+    <rect x="329" y="119" width="14" height="14" rx="1"/>
+    <rect x="346" y="119" width="14" height="14" rx="1"/>
+    <rect x="363" y="119" width="14" height="14" rx="1"/>
+    <rect x="380" y="119" width="14" height="14" rx="1"/>
+    <rect x="397" y="119" width="14" height="14" rx="1"/>
+    <rect x="414" y="119" width="14" height="14" rx="1"/>
+    <rect x="431" y="119" width="14" height="14" rx="1"/>
+    <rect x="448" y="119" width="14" height="14" rx="1"/>
+    <rect x="465" y="119" width="14" height="14" rx="1"/>
+    <rect x="482" y="119" width="14" height="14" rx="1"/>
+  </g>
+  <!-- Small control -->
+  <rect x="295" y="140" width="201" height="18" rx="2" fill="#e8fce6" stroke="#27ae60" stroke-width="0.8"/>
+  <text x="395" y="153" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#27ae60">Minimal Control Logic</text>
+  <text x="390" y="177" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#7a6655">1,000s&ndash;10,000s of simple cores</text>
+  <text x="390" y="189" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#7a6655">Massive parallelism for matrices</text>
+
+  <text x="260" y="228" text-anchor="middle" font-family="EB Garamond" font-size="10" fill="#5c4510" font-style="italic">Neural networks are fundamentally matrix multiplications &mdash; a perfectly parallel workload</text>
+</svg>
+<div class="figure-caption">CPUs have few powerful cores optimized for complex serial tasks; GPUs have thousands of simple cores that excel at doing the same operation on many data points &mdash; exactly what neural network training requires.</div>
+</div>
+
+<p>The pivotal moment was NVIDIA&rsquo;s release of <strong>CUDA</strong> (Compute Unified Device Architecture) in <strong>2007</strong>. CUDA provided a C-like programming interface for GPU computation, making it accessible to non-graphics programmers. For the first time, machine learning researchers could easily harness GPU parallelism. Within a few years, GPU-accelerated training became standard, and NVIDIA&rsquo;s trajectory shifted from a gaming company to the backbone of the AI industry.</p>
+
+<h3>12.5 The End of Dennard Scaling (2006)</h3>
+
+<p><span class="key-figure">Robert Dennard</span>&rsquo;s scaling theory (1974) predicted that as transistors shrank, their power density would remain constant &mdash; voltage and current would decrease proportionally to the shrinking dimensions. This meant smaller transistors were not only faster but also used less power per unit area, allowing clock speeds to increase with each generation. From the 1970s through the early 2000s, CPU clock speeds grew exponentially: 1 MHz (1970s) &rarr; 100 MHz (1990s) &rarr; 3+ GHz (2000s).</p>
+
+<p>Around <strong>2004&ndash;2006</strong>, Dennard scaling broke down. As transistors shrank below ~65nm, quantum effects (gate oxide leakage, subthreshold conduction) caused power dissipation to increase faster than predicted. Clock speeds hit a wall at ~3&ndash;4 GHz because chips were generating more heat than could be dissipated. Intel&rsquo;s Pentium 4 Prescott (2004) at 3.8 GHz required aggressive cooling and was the last major push for raw clock speed.</p>
+
+<p>The industry&rsquo;s response was <strong>multi-core processors</strong>: instead of one faster core, put multiple cores on a chip. Intel&rsquo;s Core 2 Duo (2006) and AMD&rsquo;s Opteron marked the transition. But most software was written for single-threaded execution and couldn&rsquo;t easily exploit multiple cores. This &ldquo;end of free lunch&rdquo; for single-threaded performance had a profound and unexpected consequence: it made <strong>GPUs</strong> &mdash; which had been massively parallel from the start &mdash; suddenly central to the future of computing, and especially AI.</p>
+
+<h3>12.6 FinFET: The 3D Transistor Revolution</h3>
+
+<p>By the early 2010s, the traditional planar MOSFET (where the gate electrode sits above a flat channel) was reaching its limits. At feature sizes below ~22nm, the gate&rsquo;s control over the channel weakened: current leaked even when the transistor was supposed to be off, wasting power and generating heat.</p>
+
+<p>The solution came from <span class="key-figure">Chenming Hu</span> and his team at UC Berkeley, who had proposed the <strong>FinFET</strong> (Fin Field-Effect Transistor) in the late 1990s. Instead of a flat channel, the FinFET wraps the conducting channel into a thin vertical &ldquo;fin&rdquo; that protrudes from the substrate. The gate wraps around three sides of the fin, providing far better electrostatic control.</p>
+
+<div class="figure">
+<svg viewBox="0 0 520 220" width="520" height="220">
+  <rect x="0" y="0" width="520" height="220" fill="#faf6eb" rx="8"/>
+  <text x="260" y="22" text-anchor="middle" font-family="Playfair Display" font-size="12" font-weight="700" fill="#3a2a0a">Planar MOSFET vs. FinFET: The Move to 3D</text>
+
+  <!-- Planar MOSFET -->
+  <text x="130" y="48" text-anchor="middle" font-family="EB Garamond" font-size="11" font-weight="700" fill="#5c4510">Planar (2D)</text>
+  <!-- Substrate -->
+  <rect x="30" y="140" width="200" height="35" fill="#fcd7c7" stroke="#c0392b" stroke-width="1" rx="2"/>
+  <text x="130" y="163" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#c0392b">Substrate</text>
+  <!-- Channel (flat) -->
+  <rect x="80" y="130" width="100" height="12" fill="#c7e6fc" stroke="#2980b9" stroke-width="1"/>
+  <text x="130" y="126" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#2980b9">Channel</text>
+  <!-- Gate oxide -->
+  <rect x="80" y="118" width="100" height="12" fill="#f5d16a" stroke="#8b6914" stroke-width="1"/>
+  <!-- Gate -->
+  <rect x="90" y="80" width="80" height="38" fill="#b8860b" stroke="#5c4510" stroke-width="1.5" rx="3"/>
+  <text x="130" y="103" text-anchor="middle" font-family="EB Garamond" font-size="11" font-weight="700" fill="white">Gate</text>
+  <!-- Source/Drain -->
+  <text x="55" y="139" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#2980b9">S</text>
+  <text x="205" y="139" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#2980b9">D</text>
+  <!-- Issue arrow -->
+  <text x="130" y="193" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#c0392b">Gate only controls from top</text>
+  <text x="130" y="205" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#c0392b">&rarr; Poor control below ~22nm</text>
+
+  <!-- FinFET -->
+  <text x="390" y="48" text-anchor="middle" font-family="EB Garamond" font-size="11" font-weight="700" fill="#5c4510">FinFET (3D)</text>
+  <!-- Substrate -->
+  <rect x="290" y="155" width="200" height="20" fill="#fcd7c7" stroke="#c0392b" stroke-width="1" rx="2"/>
+  <text x="390" y="169" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#c0392b">Substrate</text>
+  <!-- Fin (vertical channel) -->
+  <rect x="375" y="90" width="30" height="67" fill="#c7e6fc" stroke="#2980b9" stroke-width="1.5" rx="1"/>
+  <text x="390" y="85" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#2980b9">Fin</text>
+  <!-- Gate wrapping around -->
+  <rect x="340" y="100" width="100" height="40" fill="#b8860b" stroke="#5c4510" stroke-width="1.5" rx="3" opacity="0.8"/>
+  <text x="390" y="124" text-anchor="middle" font-family="EB Garamond" font-size="11" font-weight="700" fill="white">Gate</text>
+  <!-- Gate side indicators -->
+  <path d="M340,100 L340,140" stroke="#5c4510" stroke-width="2"/>
+  <path d="M440,100 L440,140" stroke="#5c4510" stroke-width="2"/>
+  <!-- Source/Drain -->
+  <text x="350" y="75" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#2980b9">S</text>
+  <text x="430" y="75" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="#2980b9">D</text>
+  <!-- Benefit -->
+  <text x="390" y="193" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#27ae60">Gate wraps 3 sides of fin</text>
+  <text x="390" y="205" text-anchor="middle" font-family="EB Garamond" font-size="9" fill="#27ae60">&rarr; Superior control, less leakage</text>
+</svg>
+<div class="figure-caption">Planar vs. FinFET: the 3D fin structure allows the gate to control the channel from three sides instead of one, dramatically reducing leakage current and enabling continued scaling below 22nm.</div>
+</div>
+
+<p><strong>Intel</strong> was first to mass-produce FinFETs, introducing its 22nm &ldquo;Tri-Gate&rdquo; technology in 2011 with the Ivy Bridge processor. TSMC and Samsung followed with 16nm and 14nm FinFET processes in 2014&ndash;2015. FinFETs extended Moore&rsquo;s Law by a decade, enabling continued scaling from 22nm down to 3nm. The next evolution &mdash; <strong>Gate-All-Around</strong> (GAA) transistors, where the gate completely surrounds the channel &mdash; is being introduced at the 2nm node (TSMC and Samsung, expected ~2025).</p>
+
+<h3>12.7 EUV Lithography: Thirty Years to Change the Light</h3>
+
+<p>Photolithography &mdash; the process of printing circuit patterns onto silicon using light &mdash; is the fundamental enabler of Moore&rsquo;s Law. The resolution limit of any optical system is roughly proportional to the wavelength of light used. As feature sizes shrank, the industry needed shorter wavelengths:</p>
+
+<div class="tech-spec">
+<h4>The March to Shorter Wavelengths</h4>
+<table>
+<tr><td>G-line (1980s)</td><td>436 nm (mercury lamp)</td></tr>
+<tr><td>I-line (1990s)</td><td>365 nm (mercury lamp)</td></tr>
+<tr><td>DUV (deep UV, 2000s)</td><td>248 nm (KrF excimer laser)</td></tr>
+<tr><td>Immersion DUV (2006+)</td><td>193 nm (ArF laser) + water immersion</td></tr>
+<tr><td>EUV (2019+)</td><td>13.5 nm (tin plasma source)</td></tr>
+</table>
+</div>
+
+<p>The jump from 193nm DUV to 13.5nm <strong>EUV</strong> (Extreme Ultraviolet) was the most challenging engineering project in semiconductor history. EUV required entirely new physics: at 13.5nm, light is absorbed by virtually all materials (including air and glass), so the entire optical path must operate in a vacuum using reflective mirrors instead of lenses. The light source works by firing a high-power CO<sub>2</sub> laser at tiny tin droplets 50,000 times per second, creating a plasma that emits EUV light. Each mirror must be polished to sub-nanometer precision &mdash; if a mirror were the size of Germany, the largest bump would be 1mm tall.</p>
+
+<p><strong>ASML</strong>, the Dutch company that is the sole manufacturer of EUV lithography machines, spent over <strong>30 years and billions of dollars</strong> developing the technology. Each EUV machine costs approximately <strong>$200 million</strong>, weighs 180 tons, and is shipped in 40 freight containers. ASML&rsquo;s monopoly on EUV gives it extraordinary leverage: no ASML machine means no advanced chips, period. This has made ASML a key actor in the geopolitics of semiconductors, with the Netherlands, under US pressure, restricting EUV exports to China.</p>
+
+<blockquote>
+"EUV lithography is the most complex machine commercially manufactured. It pushes the boundaries of physics in optics, plasma, materials science, and precision engineering simultaneously."
+<cite>&mdash; Peter Wennink, CEO of ASML, 2023</cite>
+</blockquote>
+
+<h3>12.8 NVIDIA&rsquo;s AI Hardware Empire</h3>
+
+<p>NVIDIA&rsquo;s transformation from a gaming GPU company to the dominant AI hardware platform is one of the most remarkable pivots in business history. The key milestones:</p>
+
+<div class="tech-spec">
+<h4>NVIDIA AI GPU Evolution</h4>
+<table>
+<tr><td>Tesla K40 (2013)</td><td>Kepler, 2,880 CUDA cores, 12 GB, 28nm</td></tr>
+<tr><td>Tesla P100 (2016)</td><td>Pascal, 3,584 cores, HBM2, 16nm FinFET, NVLink</td></tr>
+<tr><td>Tesla V100 (2017)</td><td>Volta, 5,120 CUDA + 640 Tensor Cores, 12nm, 125 TFLOPS tensor</td></tr>
+<tr><td>A100 (2020)</td><td>Ampere, 6,912 CUDA + 432 Tensor Cores, 7nm TSMC, 312 TFLOPS (TF32)</td></tr>
+<tr><td>H100 (2022)</td><td>Hopper, 16,896 CUDA + 528 Tensor Cores, 4nm TSMC, ~4 PFLOPS (FP8)</td></tr>
+<tr><td>B200 (2024)</td><td>Blackwell, 208B transistors, 4nm, 2nd-gen Transformer Engine</td></tr>
+</table>
+</div>
+
+<p>The introduction of <strong>Tensor Cores</strong> in the Volta architecture (V100, 2017) was pivotal. Tensor Cores perform mixed-precision matrix multiply-accumulate operations: multiplying in FP16 (or later FP8/INT8) while accumulating in FP32, exploiting the fact that neural networks are remarkably tolerant of reduced numerical precision. A single Tensor Core computes a 4&times;4 matrix multiply in one clock cycle. The V100&rsquo;s 640 Tensor Cores delivered 125 TFLOPS of tensor performance &mdash; an order of magnitude faster than the previous generation for deep learning workloads.</p>
+
+<p>NVIDIA&rsquo;s competitive advantage extends beyond hardware. Its software ecosystem &mdash; <strong>CUDA</strong>, <strong>cuDNN</strong> (deep learning primitives), <strong>TensorRT</strong> (inference optimization), <strong>NCCL</strong> (multi-GPU communication), <strong>NVLink</strong> and <strong>NVSwitch</strong> (high-bandwidth interconnects) &mdash; created a deep moat. Virtually all deep learning frameworks (PyTorch, TensorFlow) are optimized for CUDA, making it extremely difficult for competitors to displace NVIDIA even with comparable hardware. By 2024, NVIDIA controlled approximately <strong>80&ndash;90%</strong> of the AI training chip market.</p>
+
+<h3>12.9 Custom AI Accelerators: TPUs, NPUs, and the ASIC Wave</h3>
+
+<p>While NVIDIA dominates with general-purpose GPUs, several companies have designed <strong>application-specific integrated circuits</strong> (ASICs) optimized exclusively for AI workloads.</p>
+
+<h4>Google&rsquo;s Tensor Processing Unit (TPU)</h4>
+<p>Google announced its first <strong>TPU</strong> in 2016, revealing that it had been running TPUs in its data centers since 2015 for inference workloads (powering Google Search, Translate, and AlphaGo). The TPU is a matrix multiplication engine: it uses a <strong>systolic array</strong> architecture where data flows through a grid of multiply-accumulate units in a wave-like pattern, maximizing data reuse and minimizing memory accesses.</p>
+
+<p>TPU v2 (2017) added training capability. TPU v3 (2018) was liquid-cooled. TPU v4 (2022) was organized in &ldquo;pods&rdquo; of up to 4,096 chips connected via a 3D torus network. Google used TPUs to train many of its landmark models, including BERT, T5, PaLM, and Gemini. The TPU demonstrated that purpose-built AI hardware could match or exceed GPU performance per watt for specific workloads.</p>
+
+<h4>Other AI Chip Approaches</h4>
+<ul>
+<li><strong>Cerebras</strong>: Built the WSE (Wafer-Scale Engine) &mdash; a single chip occupying an entire 300mm wafer with 2.6 trillion transistors and 850,000 cores. By eliminating the need to communicate between chips, Cerebras achieved unprecedented on-chip bandwidth.</li>
+<li><strong>Graphcore</strong>: Developed the IPU (Intelligence Processing Unit) with a bulk-synchronous parallel architecture, optimized for irregular and sparse computations in machine learning.</li>
+<li><strong>Apple Neural Engine</strong>: Integrated into Apple&rsquo;s M-series chips (starting with A11 Bionic, 2017), performing up to 35 TOPS for on-device ML inference (face detection, natural language, image processing).</li>
+<li><strong>AMD MI300X</strong> (2023): AMD&rsquo;s challenge to NVIDIA&rsquo;s data center dominance, with 192 GB HBM3 memory (more than NVIDIA&rsquo;s H100) and the CDNA 3 architecture, using chiplet-based design.</li>
+</ul>
+
+<h3>12.10 The Geopolitics of Semiconductors</h3>
+
+<p>Semiconductors have become the most strategically important technology on Earth. The concentration of advanced manufacturing in Taiwan &mdash; a single island of 24 million people, across the strait from a superpower that claims sovereignty over it &mdash; represents an extraordinary geopolitical risk.</p>
+
+<p><strong>TSMC</strong> manufactures ~90% of the world&rsquo;s most advanced chips. A disruption to TSMC &mdash; whether from natural disaster, military conflict, or blockade &mdash; would paralyze the global technology industry. This vulnerability has driven massive government intervention:</p>
+
+<ul>
+<li><strong>US CHIPS and Science Act</strong> (2022): $52.7 billion in subsidies to build semiconductor manufacturing in the US. TSMC, Samsung, and Intel are building advanced fabs in Arizona, Texas, and Ohio.</li>
+<li><strong>US Export Controls</strong> (October 2022, expanded 2023): Restricted China&rsquo;s access to advanced AI chips (NVIDIA A100, H100), EUV lithography equipment, and semiconductor manufacturing tools. The goal: maintain a technology gap of at least two generations.</li>
+<li><strong>EU Chips Act</strong> (2023): &euro;43 billion to double Europe&rsquo;s share of global semiconductor production to 20% by 2030.</li>
+<li><strong>China&rsquo;s response</strong>: Massive domestic investment (&gt;$100 billion in the &ldquo;Big Fund&rdquo;). Huawei&rsquo;s Mate 60 Pro (2023) used SMIC&rsquo;s domestically-produced 7nm chip (Kirin 9000S), demonstrating progress but still trailing TSMC by 2&ndash;3 generations.</li>
+</ul>
+
+<p>The semiconductor supply chain is the most complex in any industry: <strong>ASML</strong> (Netherlands) makes the lithography machines, <strong>Applied Materials</strong> and <strong>Lam Research</strong> (US) make deposition and etch equipment, <strong>TSMC</strong> (Taiwan) and <strong>Samsung</strong> (South Korea) fabricate the chips, <strong>SK Hynix</strong> and <strong>Samsung</strong> supply memory, and design happens globally. No single country controls the entire chain &mdash; creating both vulnerability and mutual dependence.</p>
+
+<h3>12.11 Advanced Packaging and the Chiplet Revolution</h3>
+
+<p>As transistor scaling becomes more difficult and expensive, the industry has turned to <strong>advanced packaging</strong> &mdash; connecting multiple smaller chips (&ldquo;chiplets&rdquo;) together in a single package rather than building one enormous monolithic chip.</p>
+
+<p>AMD pioneered the chiplet approach with its EPYC server processors (2019), splitting the CPU into multiple smaller compute dies connected via an &ldquo;infinity fabric&rdquo; to an I/O die. This improved yields (smaller dies have fewer defects), allowed mixing process nodes (compute chiplets on advanced 5nm, I/O die on older 6nm), and enabled modular scaling.</p>
+
+<p>TSMC&rsquo;s <strong>CoWoS</strong> (Chip-on-Wafer-on-Substrate) packaging technology stacks chips and HBM memory side-by-side on a silicon interposer, providing high-bandwidth connections. This is used in NVIDIA&rsquo;s A100, H100, and B200 GPUs. TSMC&rsquo;s <strong>SoIC</strong> (System on Integrated Chips) enables true 3D chip stacking with direct bonding between dies &mdash; approaching the vision of computing architectures built in three dimensions rather than two.</p>
+
+<h3>12.12 The Road Ahead: GAA, 2nm, and Beyond</h3>
+
+<p>The semiconductor industry continues to push the boundaries of physics:</p>
+
+<ul>
+<li><strong>Gate-All-Around (GAA) transistors</strong>: Samsung has introduced GAA at 3nm (2022), and TSMC plans it for its 2nm &ldquo;N2&rdquo; process (~2025). GAA stacks horizontal nanosheets (or nanowires) that are completely surrounded by the gate, providing even better electrostatic control than FinFET.</li>
+<li><strong>Backside power delivery</strong>: Intel&rsquo;s PowerVia technology moves power supply lines to the back of the wafer, freeing up the front side for signal routing &mdash; improving both performance and density.</li>
+<li><strong>High-NA EUV</strong>: ASML&rsquo;s next-generation EUV machines with higher numerical aperture (0.55 vs 0.33) will enable features below 8nm, needed for 2nm and below. These machines cost approximately $380 million each.</li>
+<li><strong>New materials</strong>: Carbon nanotubes, 2D materials like molybdenum disulfide (MoS<sub>2</sub>), and potentially topological insulators may eventually supplement or replace silicon as transistor channels.</li>
+</ul>
+
+<p>The relationship between semiconductor progress and AI capabilities is symbiotic and accelerating. AI is now being used to design better chips (Google&rsquo;s reinforcement learning for chip floor-planning; Synopsys&rsquo;s AI-powered EDA tools), while better chips enable more capable AI. This positive feedback loop &mdash; where intelligence improves the hardware that creates intelligence &mdash; may be the most consequential technological dynamic of the 21st century.</p>
+
+<blockquote>
+"The semiconductor industry is the foundation upon which the entire digital economy is built. Understanding how chips work, how they are made, and who controls their production is essential to understanding the modern world &mdash; and the future of artificial intelligence."
+<cite>&mdash; Chris Miller, <em>Chip War: The Fight for the World&rsquo;s Most Critical Technology</em>, 2022</cite>
+</blockquote>
+
+</section>
 `}
 
 ];

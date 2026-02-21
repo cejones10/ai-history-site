@@ -645,25 +645,276 @@ blockquote cite {
   font-size: 1.1rem;
 }
 
+/* --- Sidebar Toggle Button --- */
+.sidebar-toggle {
+  font-size: 1.3rem;
+  background: none;
+  border: none;
+  color: var(--ink-light);
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  transition: var(--transition);
+  display: none;
+}
+
+.sidebar-toggle:hover { background: var(--gold-200); }
+
+[data-page="chapter"] .sidebar-toggle { display: inline-block; }
+
+/* --- Chapter Pagination --- */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--chapter-width);
+  margin: 4rem auto 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--gold-300);
+}
+
+.pagination-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--gold-300);
+  border-radius: 10px;
+  background: var(--card-bg);
+  transition: var(--transition);
+  max-width: 48%;
+}
+
+.pagination-link:hover {
+  background: var(--gold-200);
+  border-color: var(--gold-500);
+  box-shadow: var(--shadow);
+}
+
+.pagination-link.next { text-align: right; margin-left: auto; }
+
+.pagination-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-600);
+  margin-bottom: 0.3rem;
+}
+
+.pagination-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+/* ===== Homepage Styles ===== */
+[data-page="home"] #top-nav {
+  background: transparent;
+  border-bottom: none;
+  backdrop-filter: none;
+}
+
+[data-page="home"] #top-nav.scrolled {
+  background: linear-gradient(180deg, rgba(250, 246, 235, 0.97) 0%, rgba(250, 246, 235, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--gold-400);
+}
+
+#home-content {
+  margin-top: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+}
+
+.home-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--gold-900);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.home-hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.home-hero .subtitle {
+  font-size: 1.25rem;
+  color: var(--ink-muted);
+  font-style: italic;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+.home-hero .meta {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+/* --- Home Sections --- */
+.home-section {
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+  padding: 0 2rem;
+}
+
+.home-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold-900);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.home-section-desc {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+  max-width: 650px;
+  margin: 0 auto 2rem;
+  font-style: italic;
+}
+
+/* --- Chapter Card Grid --- */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.2rem;
+}
+
+.chapter-card {
+  display: block;
+  text-decoration: none;
+  background: var(--card-bg);
+  border: 1px solid var(--gold-300);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: var(--transition);
+  box-shadow: 0 2px 12px rgba(60, 40, 10, 0.06);
+}
+
+.chapter-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold-500);
+}
+
+.chapter-card .card-era {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold-600);
+  margin-bottom: 0.5rem;
+}
+
+.chapter-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-900);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+  border: none;
+  padding: 0;
+}
+
+.chapter-card p {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Semiconductor cards get a distinct accent */
+.chapter-card.semi-card {
+  border-left: 4px solid var(--accent);
+}
+
+.chapter-card.semi-card:hover {
+  border-left-color: var(--accent-light);
+}
+
+/* --- CTA Section --- */
+.home-cta {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.cta-button {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.8rem 2.5rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cta-button:hover {
+  background: var(--accent-light);
+  box-shadow: var(--shadow);
+}
+
+/* --- Home Footer --- */
+.home-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--gold-300);
+  max-width: 1100px;
+  margin: 2rem auto 0;
+}
+
 /* --- Responsive --- */
 @media (max-width: 1100px) {
-  #chapter-nav { display: none; }
-  #content { margin-left: 0; }
+  [data-page="chapter"] #chapter-nav {
+    transform: translateX(-260px);
+    z-index: 500;
+    box-shadow: none;
+  }
+  [data-page="chapter"] #chapter-nav.visible {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+  [data-page="chapter"] #content { margin-left: 0; }
+  .sidebar-toggle { display: inline-block !important; }
 }
 
 @media (max-width: 768px) {
   html { font-size: 16px; }
-  .hero h1 { font-size: 2.2rem; }
+  .home-hero h1 { font-size: 2.2rem; }
   .chapter h2 { font-size: 1.7rem; }
   #content { padding: 1rem 1.2rem 4rem; }
-  .nav-links a { display: none; }
+  .nav-links a:not(.flashcard-btn):not(.sidebar-toggle) { display: none; }
   .flashcard-btn { display: inline-block !important; }
   #top-nav .logo { font-size: 1.1rem; }
+  .chapter-grid { grid-template-columns: 1fr; }
+  .pagination { flex-direction: column; }
+  .pagination-link { max-width: 100%; }
+  .pagination-link.next { text-align: left; }
 }
 
 /* --- Print --- */
 @media print {
-  #top-nav, #chapter-nav, .flashcard-btn { display: none; }
+  #top-nav, #chapter-nav, .flashcard-btn, .sidebar-toggle, .pagination { display: none; }
   #content { margin: 0; padding: 1rem; }
   body { background: white; }
 }
